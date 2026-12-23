@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CommAids – About</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="{{ url_for('home') }}" class="logo">
+        <span class="logo-text">Comm<span class="accent">Aids</span></span>
+      </a>
+     
+<nav class="nav">
+         <a href="{{ url_for('home') }}" class="nav-link active">Home</a>
+  <a href="{{ url_for('tts') }}" class="nav-link active">Text to Speech</a>
+  <a href="{{ url_for('stt') }}" class="nav-link active">Speech to Text</a>
+   <a href="{{ url_for('index') }}" class="nav-link active">Gestures</a>
+  
+  
+  <a href="{{ url_for('aac_board') }}" class="nav-link active">AAC Board</a>
+  <a href="{{ url_for('visual_alerts') }}" class="nav-link active">Visual Alerts</a>
+  <a href="{{ url_for('emergency') }}" class="nav-link active">Emergency</a>
+  <a href="{{ url_for('help') }}" class="nav-link active">Help</a>
+  <a href="{{ url_for('about') }}" class="nav-link active">About us</a>
+
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero header -->
+    <section class="hero hero-simple">
+      <div class="container hero-tts-header">
+        <div class="hero-icon large">ℹ️</div>
+        <h1>About CommAids</h1>
+        <p><c>Breaking communication barriers through technology.</p>
+      </div>
+    </section>
+
+    <!-- Mission -->
+    <section class="tools about-section">
+      <div class="container">
+        <div class="about-card mission-card">
+          <div class="hero-icon medium">🎯</div>
+          <h2>Our Mission</h2>
+          <p>
+            CommAids is dedicated to empowering individuals with hearing and
+            speaking disabilities by providing innovative, accessible
+            communication tools.
+          </p>
+          <p>
+            We believe everyone deserves the ability to express themselves and
+            connect with others, regardless of physical limitations.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Values -->
+    <section class="tools about-section">
+      <div class="container">
+        <h2 class="section-title">Our Values</h2>
+        <p class="section-subtitle">
+          The principles that guide everything we do.
+        </p>
+        <div class="card-grid values-grid">
+          <div class="about-card">
+            <div class="hero-icon small">❤️</div>
+            <h3>Accessibility First</h3>
+            <p>
+              Communication is a fundamental right, so our tools are designed to
+              be accessible to everyone.
+            </p>
+          </div>
+          <div class="about-card">
+            <div class="hero-icon small">👥</div>
+            <h3>Community Driven</h3>
+            <p>
+              Built with input from the community we serve, ensuring our
+              solutions meet real‑world needs.
+            </p>
+          </div>
+          <div class="about-card">
+            <div class="hero-icon small">💡</div>
+            <h3>Innovation</h3>
+            <p>
+              Leveraging cutting‑edge technology to create intuitive and
+              effective communication tools.
+            </p>
+          </div>
+          <div class="about-card">
+            <div class="hero-icon small">🏅</div>
+            <h3>Quality</h3>
+            <p>
+              Committed to delivering reliable, high‑quality solutions that
+              users can depend on every day.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section class="tools about-section">
+      <div class="container">
+        <h2 class="section-title">Meet Our Team</h2>
+        <p class="section-subtitle">
+          The passionate individuals behind CommAids.
+        </p>
+        <div class="card-grid team-grid">
+          <div class="about-card team-card">
+            <div class="team-avatar">👤</div>
+            <h3>Team Member 1</h3>
+            <p class="helper-text">Pratik Saynekar</p>
+          </div>
+          <div class="about-card team-card">
+            <div class="team-avatar">👤</div>
+            <h3>Team Member 2</h3>
+            <p class="helper-text">Prerna Patil</p>
+          </div>
+          <div class="about-card team-card">
+            <div class="team-avatar">👤</div>
+            <h3>Team Member 3</h3>
+            <p class="helper-text">Vivek Rajput</p>
+          </div>
+          <div class="about-card team-card">
+            <div class="team-avatar">👤</div>
+            <h3>Team Member 4</h3>
+            <p class="helper-text">Pratik Parihar</p>
+          </div>
+          <div class="about-card team-card">
+            <div class="team-avatar">👤</div>
+            <h3>Team Member 5</h3>
+            <p class="helper-text">Prathamesh Waykar</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About project -->
+    <section class="tools about-section">
+      <div class="container">
+        <div class="about-card project-card">
+          <h2>About This Project</h2>
+          <p>
+            CommAids is a semester‑end project developed as part of our academic
+            curriculum.
+          </p>
+          <p>
+            This project demonstrates our understanding of web technologies,
+            accessibility principles, and our commitment to creating meaningful
+            solutions that can make a real difference in people's lives.
+          </p>
+          <div class="project-tags">
+            <span class="pill">Academic Year 2024</span>
+            <span class="pill">Semester End Project</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="{{ url_for('home') }}"  class="logo">
+          <span class="logo-text">Comm<span class="accent">Aids</span></span>
+        </a> 
+        <p>Breaking communication barriers with accessible technology for everyone.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Tools</h4>
+        <a href="{{ url_for('tts') }}" >Text to Speech</a>
+        <a href="{{ url_for('stt') }}" >Speech to Text</a>
+        <a href="{{ url_for('index') }}">Gesture Recognition</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="{{ url_for('about') }}">Help Center</a>
+        <a href="{{ url_for('about') }}">About Us</a>
+        <a href="{{ url_for('about') }}">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Project</h4>
+        <p>A semester‑end project dedicated to accessible communication tools.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CommAids.</span>
+    </div>
+  </footer>
+</body>
+</html>

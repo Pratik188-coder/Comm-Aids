@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CommAids – Visual Alerts</title>
+
+  <!-- your big shared stylesheet -->
+ <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+  <!-- small extra styling only for this page -->
+  <style>
+    .alerts-layout {
+      padding-top: 2.3rem;
+    }
+    .alerts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.2rem;
+      margin-top: 1.1rem;
+    }
+    .alert-card {
+      background: var(--bg-secondary);
+      border-radius: var(--radius-lg);
+      padding: 1.1rem 1.1rem 1.2rem;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--border-soft);
+      position: relative;
+    }
+    .alert-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+    }
+    .alert-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border-radius: 999px;
+      padding: 0.25rem 0.7rem;
+      background: var(--primary);
+      color: var(--text-light);
+      font-size: 0.78rem;
+    }
+    .toggle-pill {
+      width: 36px;
+      height: 20px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-soft);
+      padding: 2px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+    }
+    .toggle-thumb {
+      width: 15px;
+      height: 15px;
+      border-radius: 999px;
+      background: var(--text-light);
+      transition: transform 0.16s ease;
+    }
+    .toggle-pill.on {
+      background: var(--success);
+      border-color: var(--success);
+    }
+    .toggle-pill.on .toggle-thumb {
+      transform: translateX(14px);
+    }
+    .alert-type {
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      margin-top: 0.25rem;
+    }
+    .alert-actions {
+      margin-top: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      font-size: 0.86rem;
+    }
+    .alert-actions .btn {
+      flex: 1 1 120px;
+      justify-content: center;
+    }
+    .alert-color-tag {
+      width: 16px;
+      height: 16px;
+      border-radius: 6px;
+    }
+    .flash-overlay {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #ffffff;
+      z-index: 9999;
+      opacity: 0.96;
+      text-align: center;
+      padding: 0 1.4rem;
+    }
+    @media (max-width: 640px) {
+      .alerts-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="site-header">
+    <div class="container nav-container">
+         <a href="{{ url_for('home') }}" class="logo">
+        <span class="logo-text">Comm<span class="accent">Aids</span></span>
+      </a>
+  <nav class="nav">
+       
+      
+        <a href="{{ url_for('home') }}" class="nav-link active">Home</a>
+  <a href="{{ url_for('tts') }}" class="nav-link active">Text to Speech</a>
+  <a href="{{ url_for('stt') }}" class="nav-link active">Speech to Text</a>
+   <a href="{{ url_for('index') }}" class="nav-link active">Gestures</a>
+  
+  
+  <a href="{{ url_for('aac_board') }}" class="nav-link active">AAC Board</a>
+  <a href="{{ url_for('visual_alerts') }}" class="nav-link active">Visual Alerts</a>
+  <a href="{{ url_for('emergency') }}" class="nav-link active">Emergency</a>
+  <a href="{{ url_for('help') }}" class="nav-link active">Help</a>
+  <a href="{{ url_for('about') }}" class="nav-link active">About us</a>
+
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero hero-simple">
+    <div class="container hero-tts-header">
+      <span class="pill">Sound → Visual notifications</span>
+      <h1>Visual Alerts</h1>
+      <p>
+        Convert important sounds like doorbells, alarms, and calls into bright visual flashes so deaf and hard‑of‑hearing users never miss a signal.
+      </p>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <section class="alerts-layout">
+    <div class="container">
+      <div class="tts-card">
+        <div class="alert-header-row">
+          <h2 style="margin:0;">Alert types</h2>
+          <button id="testScreenFlash" class="btn ghost">
+            Test full‑screen flash
+          </button>
+        </div>
+        <p class="helper-text small" style="margin-top:0.4rem;">
+          Toggle the alerts you want to simulate and press “Test Alert” to see the screen flash with a distinct color.
+        </p>
+
+        <div class="alerts-grid" id="alertsGrid">
+          <!-- JS renders cards -->
+        </div>
+      </div>
+
+      <div class="tips-card" style="margin-top:1.5rem;">
+        <h3>How visual alerts help</h3>
+        <ul>
+          <li>Provide an alternative to sound for deaf and hard‑of‑hearing users.</li>
+          <li>Use unique colors and labels so each alert is easy to recognise quickly.</li>
+          <li>Can be mapped to smart‑home devices or sound‑detection systems later.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+   <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="{{ url_for('home') }}"  class="logo">
+          <span class="logo-text">Comm<span class="accent">Aids</span></span>
+        </a> 
+        <p>Breaking communication barriers with accessible technology for everyone.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Tools</h4>
+        <a href="{{ url_for('tts') }}" >Text to Speech</a>
+        <a href="{{ url_for('stt') }}" >Speech to Text</a>
+        <a href="{{ url_for('index') }}">Gesture Recognition</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="{{ url_for('about') }}">Help Center</a>
+        <a href="{{ url_for('about') }}">About Us</a>
+        <a href="{{ url_for('about') }}">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Project</h4>
+        <p>A semester‑end project dedicated to accessible communication tools.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CommAids.</span>
+    </div>
+  </footer>
+
+  <!-- INLINE JS -->
+  <script>
+    const alertConfigs = [
+      {
+        id: 'doorbell',
+        name: 'Doorbell',
+        desc: 'Someone is at the door.',
+        color: '#0ea5e9'
+      },
+      {
+        id: 'phone',
+        name: 'Phone call',
+        desc: 'Incoming phone call.',
+        color: '#22c55e'
+      },
+      {
+        id: 'alarm',
+        name: 'Alarm',
+        desc: 'Timer or alarm is ringing.',
+        color: '#f97316'
+      },
+      {
+        id: 'emergency',
+        name: 'Emergency',
+        desc: 'Emergency siren or alert detected.',
+        color: '#ef4444'
+      },
+      {
+        id: 'baby',
+        name: 'Baby monitor',
+        desc: 'Baby is crying.',
+        color: '#ec4899'
+      },
+      {
+        id: 'timer',
+        name: 'Kitchen timer',
+        desc: 'Cooking or reminder timer finished.',
+        color: '#6366f1'
+      }
+    ];
+
+    const grid = document.getElementById('alertsGrid');
+
+    function createCard(config) {
+      const card = document.createElement('div');
+      card.className = 'alert-card';
+      card.dataset.alertId = config.id;
+
+      const headerRow = document.createElement('div');
+      headerRow.className = 'alert-header-row';
+
+      const titleWrap = document.createElement('div');
+      const title = document.createElement('h3');
+      title.textContent = config.name;
+      title.style.margin = '0';
+
+      const type = document.createElement('div');
+      type.className = 'alert-type';
+      type.textContent = config.desc;
+
+      titleWrap.appendChild(title);
+      titleWrap.appendChild(type);
+
+      const toggle = document.createElement('div');
+      toggle.className = 'toggle-pill on';
+      toggle.setAttribute('role', 'switch');
+      toggle.setAttribute('aria-checked', 'true');
+
+      const thumb = document.createElement('div');
+      thumb.className = 'toggle-thumb';
+      toggle.appendChild(thumb);
+
+      headerRow.appendChild(titleWrap);
+      headerRow.appendChild(toggle);
+
+      const actions = document.createElement('div');
+      actions.className = 'alert-actions';
+
+      const colorInfo = document.createElement('div');
+      colorInfo.style.display = 'flex';
+      colorInfo.style.alignItems = 'center';
+      colorInfo.style.gap = '0.45rem';
+      colorInfo.style.fontSize = '0.86rem';
+
+      const colorTag = document.createElement('span');
+      colorTag.className = 'alert-color-tag';
+      colorTag.style.background = config.color;
+
+      const colorLabel = document.createElement('span');
+      colorLabel.textContent = 'Flash color';
+
+      colorInfo.appendChild(colorTag);
+      colorInfo.appendChild(colorLabel);
+
+      const testBtn = document.createElement('button');
+      testBtn.className = 'btn primary';
+      testBtn.textContent = 'Test Alert';
+
+      testBtn.addEventListener('click', () => {
+        if (!toggle.classList.contains('on')) return;
+        showFlash(config.color, config.name + ' alert');
+      });
+
+      toggle.addEventListener('click', () => {
+        const isOn = toggle.classList.toggle('on');
+        toggle.setAttribute('aria-checked', String(isOn));
+      });
+
+      actions.appendChild(colorInfo);
+      actions.appendChild(testBtn);
+
+      card.appendChild(headerRow);
+      card.appendChild(actions);
+
+      return card;
+    }
+
+    function showFlash(color, text) {
+      const overlay = document.createElement('div');
+      overlay.className = 'flash-overlay';
+      overlay.style.background = color;
+      overlay.textContent = text || 'Alert';
+
+      document.body.appendChild(overlay);
+
+      overlay.addEventListener('click', () => {
+        document.body.removeChild(overlay);
+      });
+
+      setTimeout(() => {
+        if (document.body.contains(overlay)) {
+          document.body.removeChild(overlay);
+        }
+      }, 2000);
+    }
+
+    alertConfigs.forEach((cfg) => {
+      grid.appendChild(createCard(cfg));
+    });
+
+    document
+      .getElementById('testScreenFlash')
+      .addEventListener('click', () => {
+        showFlash('#0f172a', 'Screen flash test');
+      });
+  </script>
+</body>
+</html>

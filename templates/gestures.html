@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CommAids – Gesture Recognition</title>
+ <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <style>
+    /* Specific styles for the video container */
+    .video-wrapper {
+      width: 100%;
+      max-width: 800px;
+      margin: 0 auto;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      background: #000;
+      position: relative;
+    }
+    
+    .video-wrapper img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .live-indicator {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: rgba(220, 38, 38, 0.9);
+      color: white;
+      padding: 5px 12px;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 0 15px rgba(220, 38, 38, 0.6);
+      animation: pulseRed 2s infinite;
+    }
+
+    .live-dot {
+      width: 8px; height: 8px;
+      background: white;
+      border-radius: 50%;
+    }
+
+    @keyframes pulseRed {
+      0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7); }
+      70% { box-shadow: 0 0 0 10px rgba(220, 38, 38, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-container">
+      <div class="logo">
+        <span class="logo-icon">💬</span>
+        <span class="logo-text">Comm<span class="accent">Aids</span></span>
+      </div>
+      <nav class="nav">
+       
+      
+        <a href="{{ url_for('home') }}" class="nav-link active">Home</a>
+  <a href="{{ url_for('tts') }}" class="nav-link active">Text to Speech</a>
+  <a href="{{ url_for('stt') }}" class="nav-link active">Speech to Text</a>
+   <a href="{{ url_for('index') }}" class="nav-link active">Gestures</a>
+  
+  
+  <a href="{{ url_for('aac_board') }}" class="nav-link active">AAC Board</a>
+  <a href="{{ url_for('visual_alerts') }}" class="nav-link active">Visual Alerts</a>
+  <a href="{{ url_for('emergency') }}" class="nav-link active">Emergency</a>
+  <a href="{{ url_for('help') }}" class="nav-link active">Help</a>
+  <a href="{{ url_for('about') }}" class="nav-link active">About us</a>
+
+      </nav>
+
+      
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-simple">
+      <div class="container">
+        <div class="hero-icon large">🖐️</div>
+        <h1>Gesture Recognition</h1>
+        <p>Real-time ASL detection powered by Artificial Intelligence.</p>
+      </div>
+    </section>
+
+    <section class="tools">
+      <div class="container">
+        
+        <div class="tool-card" style="text-align: center;">
+          
+          <div class="video-wrapper">
+             <div class="live-indicator">
+              <div class="live-dot"></div> LIVE
+            </div>
+            <img src="{{ url_for('video_feed') }}" alt="ASL Video Stream">
+          </div>
+
+          <div style="margin-top: 2rem;">
+            <h3>How to use</h3>
+            <p style="color: var(--text-gray); max-width: 600px; margin: 0 auto;">
+              Ensure your hand is clearly visible in the camera frame. 
+              Hold the sign steady for 1-2 seconds to hear the voice output. 
+              Ensure good lighting for the best accuracy.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="card-grid" style="margin-top: 2rem;">
+          <div class="tips-card">
+            <h3>⚡ Performance</h3>
+            <ul>
+              <li>Low Latency Detection</li>
+              <li>Running on Random Forest Model</li>
+              <li>Accuracy: ~98%</li>
+            </ul>
+          </div>
+          <div class="tips-card">
+            <h3>🎙️ Voice Features</h3>
+            <ul>
+              <li>Auto-speak on detection</li>
+              <li>Anti-spam filter active</li>
+              <li>Runs offline locally</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+   <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="{{ url_for('home') }}"  class="logo">
+          <span class="logo-text">Comm<span class="accent">Aids</span></span>
+        </a> 
+        <p>Breaking communication barriers with accessible technology for everyone.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Tools</h4>
+        <a href="{{ url_for('tts') }}" >Text to Speech</a>
+        <a href="{{ url_for('stt') }}" >Speech to Text</a>
+        <a href="{{ url_for('index') }}">Gesture Recognition</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="{{ url_for('about') }}">Help Center</a>
+        <a href="{{ url_for('about') }}">About Us</a>
+        <a href="{{ url_for('about') }}">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Project</h4>
+        <p>A semester‑end project dedicated to accessible communication tools.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CommAids.</span>
+    </div>
+  </footer>
+
+</body>
+</html>

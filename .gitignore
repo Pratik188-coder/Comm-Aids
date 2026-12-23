@@ -1,0 +1,23 @@
+# Virtual environments
+venv/
+*venv*/
+
+# Duplicate copy folders & files
+* - Copy/
+* - Copy.*
+
+# Archives & large dataset
+*.zip
+dataset/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

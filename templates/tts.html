@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CommAids – Text to Speech</title>
+ <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="{{ url_for('home') }}" class="logo">
+        <span class="logo-text">Comm<span class="accent">Aids</span></span>
+      </a>
+    
+         <nav class="nav">
+       
+      
+        <a href="{{ url_for('home') }}" class="nav-link active">Home</a>
+  <a href="{{ url_for('tts') }}" class="nav-link active">Text to Speech</a>
+  <a href="{{ url_for('stt') }}" class="nav-link active">Speech to Text</a>
+   <a href="{{ url_for('index') }}" class="nav-link active">Gestures</a>
+  
+  
+  <a href="{{ url_for('aac_board') }}" class="nav-link active">AAC Board</a>
+  <a href="{{ url_for('visual_alerts') }}" class="nav-link active">Visual Alerts</a>
+  <a href="{{ url_for('emergency') }}" class="nav-link active">Emergency</a>
+  <a href="{{ url_for('help') }}" class="nav-link active">Help</a>
+  <a href="{{ url_for('about') }}" class="nav-link active">About us</a>
+
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Header section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-text" style="max-width: 640px; margin-inline:auto; text-align:center;">
+          <div class="hero-icon" style="margin-bottom:1.2rem;">💬</div>
+          <h1>Text to Speech</h1>
+          <p>
+            Convert your written text into natural‑sounding speech. Perfect for
+            those who have difficulty speaking or want audio output quickly.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main tool -->
+    <section>
+      <div class="container" style="display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:1.8rem;align-items:flex-start;">
+        <!-- Text area card -->
+        <div class="tool-card" style="box-shadow:0 14px 34px rgba(15,158,190,0.12);">
+          <h3>Enter your text</h3>
+          <div style="position:relative;margin-top:0.8rem;">
+            <textarea id="ttsInput" rows="8"
+              style="width:100%;border-radius:16px;border:1px solid var(--border-soft);padding:0.9rem 0.95rem;font-family:inherit;font-size:0.95rem;resize:vertical;outline:none;"></textarea>
+            <button id="copyBtn"
+              style="position:absolute;right:0.9rem;top:0.7rem;border:none;background:transparent;color:var(--text-soft);font-size:0.85rem;cursor:pointer;">
+              Copy
+            </button>
+          </div>
+
+          <div style="margin-top:1.4rem;text-align:center;">
+            <div id="ttsVisualizer"
+              style="height:6px;width:90px;border-radius:999px;background:linear-gradient(90deg,#0f9ebe,#0b7a96);margin:0 auto 1rem;opacity:0.15;transition:opacity 0.2s,transform 0.2s;">
+            </div>
+            <button id="speakBtn" class="btn primary">🔊 Speak</button>
+            <button id="stopBtn" class="btn ghost" style="margin-left:0.5rem;">⏹ Stop</button>
+            <p id="ttsStatus"
+              style="margin-top:0.7rem;font-size:0.85rem;color:var(--text-soft);min-height:1.2rem;">
+            </p>
+          </div>
+        </div>
+
+        <!-- Voice settings card -->
+        <div class="tool-card">
+          <h3>Voice Settings</h3>
+
+          <label for="voiceSelect" style="display:block;font-size:0.85rem;margin:0.6rem 0 0.2rem;">
+            Voice
+          </label>
+          <select id="voiceSelect"
+            style="width:100%;border-radius:999px;border:1px solid var(--border-soft);padding:0.45rem 0.75rem;font-family:inherit;font-size:0.9rem;outline:none;">
+          </select>
+
+          <label style="display:block;font-size:0.85rem;margin:1rem 0 0.2rem;">
+            Speech Rate: <span id="rateValue">1.0</span>x
+          </label>
+          <input type="range" id="rateRange" min="0.5" max="1.8" step="0.1" value="1"
+            style="width:100%;accent-color:var(--primary);" />
+
+          <label style="display:block;font-size:0.85rem;margin:1rem 0 0.2rem;">
+            Pitch: <span id="pitchValue">1.0</span>
+          </label>
+          <input type="range" id="pitchRange" min="0.5" max="2" step="0.1" value="1"
+            style="width:100%;accent-color:var(--primary);" />
+
+          <div
+            style="margin-top:1.4rem;border-radius:16px;background:#e7f3ff;padding:0.9rem 0.95rem;font-size:0.85rem;color:var(--text-soft);">
+            <strong style="font-size:0.9rem;">Tips</strong>
+            <ul style="padding-left:1.2rem;margin:0.4rem 0 0;">
+              <li>Use punctuation for natural pauses.</li>
+              <li>Adjust rate for comfort and clarity.</li>
+              <li>Higher pitch can add emphasis.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+   <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="{{ url_for('home') }}"  class="logo">
+          <span class="logo-text">Comm<span class="accent">Aids</span></span>
+        </a> 
+        <p>Breaking communication barriers with accessible technology for everyone.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Tools</h4>
+        <a href="{{ url_for('tts') }}" >Text to Speech</a>
+        <a href="{{ url_for('stt') }}" >Speech to Text</a>
+        <a href="{{ url_for('index') }}">Gesture Recognition</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="{{ url_for('about') }}">Help Center</a>
+        <a href="{{ url_for('about') }}">About Us</a>
+        <a href="{{ url_for('about') }}">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Project</h4>
+        <p>A semester‑end project dedicated to accessible communication tools.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CommAids.</span>
+    </div>
+  </footer>
+
+  <!-- Inline JS -->
+  <script>
+    const input = document.getElementById("ttsInput");
+    const speakBtn = document.getElementById("speakBtn");
+    const stopBtn = document.getElementById("stopBtn");
+    const statusText = document.getElementById("ttsStatus");
+    const visualizer = document.getElementById("ttsVisualizer");
+    const copyBtn = document.getElementById("copyBtn");
+    const voiceSelect = document.getElementById("voiceSelect");
+    const rateRange = document.getElementById("rateRange");
+    const pitchRange = document.getElementById("pitchRange");
+    const rateValue = document.getElementById("rateValue");
+    const pitchValue = document.getElementById("pitchValue");
+
+    let voices = [];
+    let currentUtterance = null;
+
+    function populateVoices() {
+      voices = window.speechSynthesis.getVoices();
+      voiceSelect.innerHTML = "";
+      voices.forEach((voice, index) => {
+        const option = document.createElement("option");
+        option.value = index;
+        option.textContent = voice.name + (voice.lang ? " (" + voice.lang + ")" : "");
+        if (voice.default) option.textContent += " – default";
+        voiceSelect.appendChild(option);
+      });
+    }
+
+    if ("speechSynthesis" in window) {
+      populateVoices();
+      window.speechSynthesis.onvoiceschanged = populateVoices;
+    } else {
+      statusText.textContent =
+        "Text to speech is not supported in this browser. Please use Chrome or Edge.";
+      speakBtn.disabled = true;
+      stopBtn.disabled = true;
+    }
+
+    function setSpeakingUI(isSpeaking) {
+      if (isSpeaking) {
+        visualizer.style.opacity = "1";
+        visualizer.style.transform = "scaleY(1.8)";
+        speakBtn.disabled = true;
+        stopBtn.disabled = false;
+      } else {
+        visualizer.style.opacity = "0.15";
+        visualizer.style.transform = "scaleY(1)";
+        speakBtn.disabled = false;
+        stopBtn.disabled = true;
+      }
+    }
+
+    speakBtn.addEventListener("click", function () {
+      const text = input.value.trim();
+      if (!text) {
+        statusText.textContent = "Please type some text before pressing Speak.";
+        return;
+      }
+
+      if (currentUtterance) {
+        window.speechSynthesis.cancel();
+      }
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      currentUtterance = utterance;
+
+      const selectedIndex = parseInt(voiceSelect.value, 10);
+      if (voices[selectedIndex]) {
+        utterance.voice = voices[selectedIndex];
+      }
+      utterance.rate = parseFloat(rateRange.value);
+      utterance.pitch = parseFloat(pitchRange.value);
+
+      utterance.onstart = function () {
+        statusText.textContent = "Speaking...";
+        setSpeakingUI(true);
+      };
+      utterance.onend = function () {
+        statusText.textContent = "Finished speaking.";
+        setSpeakingUI(false);
+        currentUtterance = null;
+      };
+      utterance.onerror = function () {
+        statusText.textContent = "There was an error while speaking.";
+        setSpeakingUI(false);
+        currentUtterance = null;
+      };
+
+      window.speechSynthesis.speak(utterance);
+    });
+
+    stopBtn.addEventListener("click", function () {
+      if (window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+        statusText.textContent = "Speech stopped.";
+        setSpeakingUI(false);
+        currentUtterance = null;
+      }
+    });
+
+    copyBtn.addEventListener("click", function () {
+      if (!input.value) return;
+      input.select();
+      document.execCommand("copy");
+      statusText.textContent = "Text copied to clipboard.";
+      window.getSelection().removeAllRanges();
+    });
+
+    rateRange.addEventListener("input", function () {
+      rateValue.textContent = rateRange.value;
+    });
+
+    pitchRange.addEventListener("input", function () {
+      pitchValue.textContent = pitchRange.value;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CommAids – Speech to Text</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="{{ url_for('home') }}" class="logo">
+        <span class="logo-text">Comm<span class="accent">Aids</span></span>
+      </a>
+        <nav class="nav">
+       <a href="{{ url_for('home') }}" class="nav-link active">Home</a>
+  <a href="{{ url_for('tts') }}" class="nav-link active">Text to Speech</a>
+  <a href="{{ url_for('stt') }}" class="nav-link active">Speech to Text</a>
+   <a href="{{ url_for('index') }}" class="nav-link active">Gestures</a>
+  
+  
+  <a href="{{ url_for('aac_board') }}" class="nav-link active">AAC Board</a>
+  <a href="{{ url_for('visual_alerts') }}" class="nav-link active">Visual Alerts</a>
+  <a href="{{ url_for('emergency') }}" class="nav-link active">Emergency</a>
+  <a href="{{ url_for('help') }}" class="nav-link active">Help</a>
+  <a href="{{ url_for('about') }}" class="nav-link active">About us</a>
+
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero header -->
+    <section class="hero hero-simple">
+      <div class="container hero-tts-header">
+        <div class="hero-icon large">🎤</div>
+        <h1>Speech to Text</h1>
+        <p>Convert your spoken words into written text in real time.</p>
+      </div>
+    </section>
+
+    <!-- Main STT area -->
+    <section class="tools stt-layout">
+      <div class="container stt-grid">
+        <!-- Record card -->
+        <div class="tts-card stt-record-card">
+          <h2>Tap to Record</h2>
+          <button type="button" id="recordBtn" class="stt-record-btn">
+            🎙️
+          </button>
+          <div class="tts-visualizer" id="sttBars">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+          </div>
+          <p id="sttHint" class="helper-text">
+            Click the microphone to start. Speak clearly at a normal pace.
+          </p>
+
+          <div class="tips-card stt-tips">
+            <h3>💡 Tips</h3>
+            <ul>
+              <li>Speak clearly and at normal pace.</li>
+              <li>Reduce background noise.</li>
+              <li>Keep the microphone close.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Transcript card -->
+        <div class="tts-card stt-transcript-card">
+          <div class="tts-card-header">
+            <h2>Transcript</h2>
+            <div class="stt-actions">
+              <button type="button" id="copyTranscript" class="link-button">
+                Copy
+              </button>
+              <button type="button" id="downloadTranscript" class="link-button">
+                Download
+              </button>
+              <button type="button" id="clearTranscript" class="link-button">
+                Clear
+              </button>
+            </div>
+          </div>
+          <textarea
+            id="sttOutput"
+            class="tts-textarea"
+            placeholder="Your speech will appear here..."
+          ></textarea>
+          <p id="sttStatus" class="helper-text">Ready to listen.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="{{ url_for('home') }}" class="logo">
+          <span class="logo-text">Comm<span class="accent">Aids</span></span>
+        </a>
+        <p>Breaking communication barriers with accessible technology for everyone.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Tools</h4>
+        <a href="{{ url_for('tts') }}">Text to Speech</a>
+        <a href="{{ url_for('stt') }}">Speech to Text</a>
+        <a href="{{ url_for('index') }}">Gesture Recognition</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="{{ url_for('about') }}">Help Center</a>
+        <a href="{{ url_for('about') }}">About Us</a>
+        <a href="{{ url_for('about') }}">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Project</h4>
+        <p>A semester‑end project dedicated to accessible communication tools.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CommAids.</span>
+    
+    </div>
+  </footer>
+
+  <!-- Inline JS -->
+  <script>
+    const recordBtn = document.getElementById("recordBtn");
+    const sttOutput = document.getElementById("sttOutput");
+    const sttStatus = document.getElementById("sttStatus");
+    const sttHint = document.getElementById("sttHint");
+    const copyTranscript = document.getElementById("copyTranscript");
+    const downloadTranscript = document.getElementById("downloadTranscript");
+    const clearTranscript = document.getElementById("clearTranscript");
+    const sttBars = document.querySelectorAll("#sttBars span");
+
+    let recognition;
+    let listening = false;
+
+    function updateBars(active) {
+      sttBars.forEach((bar) => {
+        bar.style.animationPlayState = active ? "running" : "paused";
+      });
+    }
+
+    function initRecognition() {
+      const SpeechRecognition =
+        window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        sttStatus.textContent =
+          "Speech recognition is not supported in this browser. Please use Chrome or Edge.";
+        recordBtn.disabled = true;
+        return;
+      }
+
+      recognition = new SpeechRecognition();
+      recognition.lang = "en-US";
+      recognition.interimResults = true;
+      recognition.continuous = true;
+
+      recognition.onstart = () => {
+        listening = true;
+        recordBtn.classList.add("active");
+        sttStatus.textContent = "Listening… speak now.";
+        sttHint.textContent = "Tap the microphone again to stop.";
+        updateBars(true);
+      };
+
+      recognition.onresult = (event) => {
+        let transcript = "";
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          transcript += event.results[i][0].transcript;
+        }
+        sttOutput.value = transcript;
+      };
+
+      recognition.onerror = (event) => {
+        console.error(event);
+        sttStatus.textContent =
+          "Error during recognition: " + (event.error || "unknown");
+      };
+
+      recognition.onend = () => {
+        listening = false;
+        recordBtn.classList.remove("active");
+        sttStatus.textContent = "Stopped listening.";
+        sttHint.textContent = "Click the microphone to start again.";
+        updateBars(false);
+      };
+    }
+
+    function toggleRecording() {
+      if (!recognition) {
+        initRecognition();
+      }
+      if (!recognition) return;
+
+      if (listening) {
+        recognition.stop();
+      } else {
+        sttStatus.textContent = "Initializing microphone…";
+        recognition.start();
+      }
+    }
+
+    recordBtn.addEventListener("click", toggleRecording);
+
+    copyTranscript.addEventListener("click", () => {
+      const text = sttOutput.value.trim();
+      if (!text) {
+        sttStatus.textContent = "Nothing to copy.";
+        return;
+      }
+      navigator.clipboard
+        .writeText(text)
+        .then(() => {
+          sttStatus.textContent = "Transcript copied to clipboard.";
+        })
+        .catch(() => {
+          sttStatus.textContent = "Unable to copy transcript.";
+        });
+    });
+
+    downloadTranscript.addEventListener("click", () => {
+      const text = sttOutput.value.trim();
+      if (!text) {
+        sttStatus.textContent = "Nothing to download.";
+        return;
+      }
+      const blob = new Blob([text], { type: "text/plain" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "transcript.txt";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      sttStatus.textContent = "Transcript downloaded as transcript.txt.";
+    });
+
+    clearTranscript.addEventListener("click", () => {
+      sttOutput.value = "";
+      sttStatus.textContent = "Transcript cleared.";
+    });
+  </script>
+</body>
+</html>

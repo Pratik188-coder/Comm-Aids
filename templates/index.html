@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comm-Aids Project</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f0f2f5;
+            text-align: center;
+            padding: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        .video-container {
+            border: 5px solid #333;
+            border-radius: 10px;
+            display: inline-block;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        img {
+            display: block;
+            width: 640px; /* Adjust size as needed */
+            height: auto;
+        }
+        .footer {
+            margin-top: 20px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+    <a href="{{ url_for('index') }}" class="nav-link">Home</a>
+    
+    <a href="{{ url_for('tts') }}" class="nav-link">Text to Speech</a>
+    
+    <a href="{{ url_for('stt') }}" class="nav-link">Speech to Text</a>
+    
+    <a href="{{ url_for('index') }}" class="nav-link">Gestures</a>
+    
+    <a href="#" class="nav-link">AAC-Board</a>
+    <a href="#" class="nav-link">Emergency</a>
+    <a href="#" class="nav-link">Visual Alerts</a>
+    <a href="#" class="nav-link">About</a>
+</nav>
+
+    <h1>Comm-Aids: ASL Detector</h1>
+    <p>Real-time American Sign Language Recognition with Voice Output</p>
+
+    <div class="video-container">
+        <img src="{{ url_for('video_feed') }}" alt="ASL Video Feed">
+    </div>
+
+    <div class="footer">
+        <p>Project by Comm-Aids Team</p>
+    </div>
+
+</body>
+</html>

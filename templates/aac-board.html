@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CommAids – AAC Board</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  
+  
+</head>
+<body>
+  
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="{{ url_for('home') }}" class="logo">
+        <span class="logo-text">Comm<span class="accent">Aids</span></span>
+      </a>
+   <nav class="nav">
+       
+      
+        <a href="{{ url_for('home') }}" class="nav-link active">Home</a>
+  <a href="{{ url_for('tts') }}" class="nav-link active">Text to Speech</a>
+  <a href="{{ url_for('stt') }}" class="nav-link active">Speech to Text</a>
+   <a href="{{ url_for('index') }}" class="nav-link active">Gestures</a>
+  
+  
+  <a href="{{ url_for('aac_board') }}" class="nav-link active">AAC Board</a>
+  <a href="{{ url_for('visual_alerts') }}" class="nav-link active">Visual Alerts</a>
+  <a href="{{ url_for('emergency') }}" class="nav-link active">Emergency</a>
+  <a href="{{ url_for('help') }}" class="nav-link active">Help</a>
+  <a href="{{ url_for('about') }}" class="nav-link active">About us</a>
+
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero aac-hero">
+    <div class="container">
+      <div class="aac-hero-inner">
+        <div class="aac-hero-icon">🔣</div>
+        <div class="hero-tts-header">
+          <span class="pill">Symbol-based communication</span>
+          <h1>AAC Communication Board</h1>
+          <p>Select symbols to build a message. Tap a symbol to add it and hear it spoken aloud.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AAC CONTENT -->
+  <section class="aac-layout">
+    <div class="container">
+      <!-- message -->
+      <div class="tts-card">
+        <div class="tts-card-header">
+          <h2 style="margin:0;">Your Message</h2>
+          <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+            <button id="speakAll" class="btn primary tts-btn">🔊 Speak All</button>
+            <button id="clearMsg" class="btn ghost">Clear</button>
+          </div>
+        </div>
+        <div class="aac-message-area">
+          <div id="aacMessage" class="aac-message-text" style="font-size:0.95rem;">
+            Tap symbols below to build your message.
+          </div>
+        </div>
+        <p id="aacStatus" class="helper-text small">
+          Tip: Tap a word in the message area to remove it.
+        </p>
+      </div>
+
+      <!-- filters + grid -->
+      <div style="margin-top:1.7rem;">
+        <div class="tts-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+            <h2 style="margin:0;">Symbol Board</h2>
+            <div class="aac-filters">
+              <button class="aac-filter-btn active" data-category="all">All</button>
+              <button class="aac-filter-btn" data-category="responses">Responses</button>
+              <button class="aac-filter-btn" data-category="feelings">Feelings</button>
+              <button class="aac-filter-btn" data-category="needs">Needs</button>
+              <button class="aac-filter-btn" data-category="places">Places</button>
+              <button class="aac-filter-btn" data-category="people">People</button>
+              <button class="aac-filter-btn" data-category="activities">Activities</button>
+              <button class="aac-filter-btn" data-category="time">Time</button>
+            </div>
+          </div>
+
+          <div id="aacGrid" class="aac-grid"></div>
+        </div>
+      </div>
+
+      <!-- how to use -->
+      <div class="tips-card" style="margin-top:1.4rem;">
+        <h3>How to use this board</h3>
+        <ul>
+          <li>Choose a category to filter symbols, or keep “All” selected.</li>
+          <li>Tap a symbol to add it to your message and hear it spoken.</li>
+          <li>Use “Speak All” when you want to say the whole sentence at once.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+   <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="{{ url_for('home') }}"  class="logo">
+          <span class="logo-text">Comm<span class="accent">Aids</span></span>
+        </a> 
+        <p>Breaking communication barriers with accessible technology for everyone.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Tools</h4>
+        <a href="{{ url_for('tts') }}" >Text to Speech</a>
+        <a href="{{ url_for('stt') }}" >Speech to Text</a>
+        <a href="{{ url_for('index') }}">Gesture Recognition</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="{{ url_for('about') }}">Help Center</a>
+        <a href="{{ url_for('about') }}">About Us</a>
+        <a href="{{ url_for('about') }}">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Project</h4>
+        <p>A semester‑end project dedicated to accessible communication tools.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CommAids.</span>
+    </div>
+  </footer>
+
+  <!-- INLINE JS -->
+  <script>
+    const synth = window.speechSynthesis;
+
+    const SYMBOLS = [
+      { text: 'Yes', category: 'responses', color: '#22c55e' },
+      { text: 'No', category: 'responses', color: '#ef4444' },
+      { text: 'Help', category: 'responses', color: '#f97316' },
+      { text: 'Hello', category: 'people', color: '#3b82f6' },
+      { text: 'Thank you', category: 'responses', color: '#0ea5e9' },
+      { text: 'Happy', category: 'feelings', color: '#f59e0b' },
+      { text: 'Sad', category: 'feelings', color: '#6366f1' },
+      { text: 'Love', category: 'feelings', color: '#ec4899' },
+      { text: 'Hungry', category: 'needs', color: '#f97316' },
+      { text: 'Thirsty', category: 'needs', color: '#06b6d4' },
+      { text: 'Bathroom', category: 'needs', color: '#0ea5e9' },
+      { text: 'Pain', category: 'needs', color: '#ef4444' },
+      { text: 'Home', category: 'places', color: '#10b981' },
+      { text: 'School', category: 'places', color: '#8b5cf6' },
+      { text: 'Outside', category: 'places', color: '#fb923c' },
+      { text: 'Family', category: 'people', color: '#f97316' },
+      { text: 'Friend', category: 'people', color: '#0ea5e9' },
+      { text: 'Doctor', category: 'people', color: '#22c55e' },
+      { text: 'Read', category: 'activities', color: '#f97316' },
+      { text: 'Watch TV', category: 'activities', color: '#4b5563' },
+      { text: 'Music', category: 'activities', color: '#6366f1' },
+      { text: 'Game', category: 'activities', color: '#0ea5e9' },
+      { text: 'Now', category: 'time', color: '#f97316' },
+      { text: 'Later', category: 'time', color: '#3b82f6' },
+      { text: 'Morning', category: 'time', color: '#eab308' },
+      { text: 'Night', category: 'time', color: '#4f46e5' }
+    ];
+
+    const grid = document.getElementById('aacGrid');
+    const messageBox = document.getElementById('aacMessage');
+    const speakAllBtn = document.getElementById('speakAll');
+    const clearBtn = document.getElementById('clearMsg');
+    const filterButtons = document.querySelectorAll('.aac-filter-btn');
+
+    let messageWords = [];
+
+    function speak(text) {
+      if (!synth || !text) return;
+      const utter = new SpeechSynthesisUtterance(text);
+      synth.cancel();
+      synth.speak(utter);
+    }
+
+    function updateMessage() {
+      if (!messageWords.length) {
+        messageBox.textContent = 'Tap symbols below to build your message.';
+        return;
+      }
+      messageBox.innerHTML = '';
+      messageWords.forEach((word, index) => {
+        const span = document.createElement('span');
+        span.textContent = word + ' ';
+        span.addEventListener('click', () => {
+          messageWords.splice(index, 1);
+          updateMessage();
+        });
+        messageBox.appendChild(span);
+      });
+    }
+
+    function renderGrid(category) {
+      const cat = category || 'all';
+      grid.innerHTML = '';
+
+      SYMBOLS.filter(s => cat === 'all' || s.category === cat)
+        .forEach(symbol => {
+          const card = document.createElement('div');
+          card.className = 'aac-symbol';
+          card.style.background = symbol.color;
+
+          const title = document.createElement('div');
+          title.className = 'aac-symbol-title';
+          title.textContent = symbol.text;
+
+          const btn = document.createElement('button');
+          btn.textContent = 'Tap';
+          btn.addEventListener('click', () => {
+            messageWords.push(symbol.text);
+            updateMessage();
+            speak(symbol.text);
+          });
+
+          card.appendChild(title);
+          card.appendChild(btn);
+          grid.appendChild(card);
+        });
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderGrid(btn.dataset.category);
+      });
+    });
+
+    speakAllBtn.addEventListener('click', () => {
+      if (!messageWords.length) return;
+      speak(messageWords.join(' '));
+    });
+
+    clearBtn.addEventListener('click', () => {
+      messageWords = [];
+      updateMessage();
+    });
+
+    // initial load
+    renderGrid('all');
+  </script>
+</body>
+</html>

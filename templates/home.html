@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CommAids – Communication Made Accessible</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="{{ url_for('home') }}" class="logo">
+        <span class="logo-text">Comm<span class="accent">Aids</span></span>
+      </a>
+      <nav class="nav">
+       
+      
+        <a href="{{ url_for('home') }}" class="nav-link active">Home</a>
+  <a href="{{ url_for('tts') }}" class="nav-link active">Text to Speech</a>
+  <a href="{{ url_for('stt') }}" class="nav-link active">Speech to Text</a>
+   <a href="{{ url_for('index') }}" class="nav-link active">Gestures</a>
+  
+  
+  <a href="{{ url_for('aac_board') }}" class="nav-link active">AAC Board</a>
+  <a href="{{ url_for('visual_alerts') }}" class="nav-link active">Visual Alerts</a>
+  <a href="{{ url_for('emergency') }}" class="nav-link active">Emergency</a>
+  <a href="{{ url_for('help') }}" class="nav-link active">Help</a>
+  <a href="{{ url_for('about') }}" class="nav-link active">About us</a>
+
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <span class="pill">Breaking Communication Barriers</span>
+          <h1>Communication <span class="accent">Made Accessible</span> for Everyone</h1>
+          <p>
+            Empowering people with hearing and speaking disabilities through
+            innovative text‑to‑speech, speech‑to‑text, and gesture recognition tools.
+          </p>
+          <div class="hero-actions">
+            <a href="{{ url_for('tts') }}" class="btn primary">Get Started</a>
+            <a href="{{ url_for('about') }}" class="btn ghost">Learn More</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-icon">🎙️</div>
+          <p class="hero-card-text">"Hello, how can I help you today?"</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats">
+      <div class="container stats-grid">
+        <div class="stat">
+          <div class="stat-icon">👥</div>
+          <h3>10K+</h3>
+          <p>Users Helped</p>
+        </div>
+        <div class="stat">
+          <div class="stat-icon">💬</div>
+          <h3>1M+</h3>
+          <p>Messages Converted</p>
+        </div>
+        <div class="stat">
+          <div class="stat-icon">🛡️</div>
+          <h3>100%</h3>
+          <p>Privacy First</p>
+        </div>
+        <div class="stat">
+          <div class="stat-icon">⚡</div>
+          <h3>99.9%</h3>
+          <p>Uptime</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tools cards -->
+    <section class="tools">
+      <div class="container">
+        <h2 class="section-title">Powerful Communication Tools</h2>
+        <p class="section-subtitle">
+          Choose the tool that best suits your communication needs.
+        </p>
+        <div class="card-grid">
+          <a href="{{ url_for('tts') }}"  class="tool-card">
+            <div class="tool-icon">💬</div>
+            <h3>Text to Speech</h3>
+            <p>
+              Convert written text into natural‑sounding speech. Designed for
+              people who have difficulty speaking.
+            </p>
+            <span class="card-link">Try now →</span>
+          </a>
+
+          <a href="{{ url_for('stt') }}" class="tool-card">
+            <div class="tool-icon">🎤</div>
+            <h3>Speech to Text</h3>
+            <p>
+              Transform spoken words into written text in real time, ideal for
+              users with hearing impairments.
+            </p>
+            <span class="card-link">Try now →</span>
+          </a>
+
+          <a href="{{ url_for('index') }}" class="tool-card">
+            <div class="tool-icon">🤚</div>
+            <h3>Gesture Recognition</h3>
+            <p>
+              Communicate using hand gestures recognized by your camera for a
+              visual way to express yourself.
+            </p>
+            <span class="card-link">Try now →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <div class="container cta-inner">
+        <h2>Ready to Start Communicating?</h2>
+        <p>
+          Join thousands of people who use CommAids to break communication
+          barriers every day.
+        </p>
+        <div class="hero-actions">
+          <a href="{{ url_for('tts') }}"  class="btn light">Try Text to Speech</a>
+          <a href="{{ url_for('about') }}"  class="btn outline">Contact Us</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="{{ url_for('home') }}"  class="logo">
+          <span class="logo-text">Comm<span class="accent">Aids</span></span>
+        </a> 
+        <p>Breaking communication barriers with accessible technology for everyone.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Tools</h4>
+        <a href="{{ url_for('tts') }}" >Text to Speech</a>
+        <a href="{{ url_for('stt') }}" >Speech to Text</a>
+        <a href="{{ url_for('index') }}">Gesture Recognition</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="{{ url_for('about') }}">Help Center</a>
+        <a href="{{ url_for('about') }}">About Us</a>
+        <a href="{{ url_for('about') }}">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Project</h4>
+        <p>A semester‑end project dedicated to accessible communication tools.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CommAids.</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CommAids – Emergency Communication</title>
+
+  <!-- REUSE YOUR MAIN STYLESHEET -->
+ <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+  <!-- TINY EMERGENCY-SPECIFIC TWEAKS (optional) -->
+  <style>
+    .emergency-banner {
+      background: linear-gradient(135deg, #fda4af, #f87171);
+      border-radius: var(--radius-lg);
+      padding: 1.8rem 1.6rem;
+      box-shadow: 0 16px 40px rgba(251, 113, 133, 0.2);
+      text-align: center;
+      border: 1px solid #fecaca;
+      color: #450a0a;
+    }
+    
+    .emergency-banner h2 {
+      color: #450a0a;
+    }
+    
+    .emergency-banner p {
+      color: #7f1d1d;
+    }
+    
+    .emergency-banner #emergencyStatus {
+      color: #450a0a;
+    }
+    .emergency-banner h2 {
+      margin: 0 0 0.4rem;
+    }
+    .emergency-numbers {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem;
+      margin-top: 0.9rem;
+    }
+    .emergency-number-card {
+      border-radius: var(--radius-md);
+      padding: 0.9rem 0.8rem;
+      text-align: center;
+      background: #ffffff;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+      border: 1px solid #fee2e2;
+    }
+    .emergency-number {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 0.1rem;
+    }
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.8rem;
+      margin-top: 0.7rem;
+    }
+    .quick-grid .btn {
+      justify-content: flex-start;
+      white-space: normal;
+      text-align: left;
+    }
+    .emergency-contacts-list {
+      margin: 0.4rem 0 0;
+      padding-left: 1.1rem;
+      font-size: 0.9rem;
+      color: var(--text-soft);
+    }
+    .emergency-contacts-list li + li {
+      margin-top: 0.15rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR (same structure as other pages) -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="{{ url_for('home') }}" class="logo">
+        <span class="logo-text">Comm<span class="accent">Aids</span></span>
+      </a>
+<nav class="nav">
+       
+      
+        <a href="{{ url_for('home') }}" class="nav-link active">Home</a>
+  <a href="{{ url_for('tts') }}" class="nav-link active">Text to Speech</a>
+  <a href="{{ url_for('stt') }}" class="nav-link active">Speech to Text</a>
+   <a href="{{ url_for('index') }}" class="nav-link active">Gestures</a>
+  
+  
+  <a href="{{ url_for('aac_board') }}" class="nav-link active">AAC Board</a>
+  <a href="{{ url_for('visual_alerts') }}" class="nav-link active">Visual Alerts</a>
+  <a href="{{ url_for('emergency') }}" class="nav-link active">Emergency</a>
+  <a href="{{ url_for('help') }}" class="nav-link active">Help</a>
+  <a href="{{ url_for('about') }}" class="nav-link active">About us</a>
+
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero hero-simple">
+    <div class="container">
+      <div class="hero-tts-header">
+        <span class="pill">Urgent communication</span>
+        <h1>Emergency Communication</h1>
+        <p>
+          Quickly speak life‑saving messages and access important numbers when every second matters.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <section>
+    <div class="container">
+      <!-- Big red alert -->
+      <div class="emergency-banner">
+        <h2>Emergency Alert</h2>
+        <p style="margin:0 0 1rem;">
+          Press the button below to speak a clear emergency message aloud.
+        </p>
+        <button id="speakEmergency" class="btn primary" style="background:#b91c1c; color: white;">
+          🔊 Speak Emergency Message
+        </button>
+        <p id="emergencyStatus" class="helper-text small" style="margin-top:0.6rem;color:#450a0a;">
+          Ready.
+        </p>
+      </div>
+
+      <!-- Numbers + quick messages grid -->
+      <div class="tts-layout" style="padding-top:2.2rem;">
+        <div class="tts-grid">
+          <!-- Left column: numbers + tips -->
+          <div class="tts-card">
+            <h2 style="margin-top:0;">Emergency Numbers (India)</h2>
+            <p class="helper-text small">
+              Always follow local guidelines and use the appropriate number for your region.
+            </p>
+
+            <div class="emergency-numbers">
+              <div class="emergency-number-card" style="background:#dc2626; color:white;">
+                <div class="emergency-number">112</div>
+                <div style="font-size:0.82rem; color:rgba(255,255,255,0.9);">Pan‑India Emergency</div>
+              </div>
+              <div class="emergency-number-card" style="background:#0369a1; color:white;">
+                <div class="emergency-number">108</div>
+                <div style="font-size:0.82rem; color:rgba(255,255,255,0.9);">Ambulance</div>
+              </div>
+              <div class="emergency-number-card" style="background:#15803d; color:white;">
+                <div class="emergency-number">1091</div>
+                <div style="font-size:0.82rem; color:rgba(255,255,255,0.9);">Women Helpline</div>
+              </div>
+            </div>
+
+            <div class="tips-card" style="margin-top:1.1rem;">
+              <h3>Safety tips</h3>
+              <ul>
+                <li>Keep this page bookmarked on your phone and tablet.</li>
+                <li>Share your emergency numbers and contacts with family.</li>
+                <li>Practice using the quick messages so you stay calm in real emergencies.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Right column: quick & custom message -->
+          <div class="tts-card">
+            <div class="tts-card-header">
+              <h2 style="margin-top:0;">Quick Emergency Messages</h2>
+            </div>
+
+            <div id="quickMessages" class="quick-grid"></div>
+
+            <p class="helper-text small" style="margin-top:0.9rem;">
+              Custom message
+            </p>
+            <textarea
+              id="customEmergency"
+              class="tts-textarea"
+              placeholder="Type a custom emergency message here..."
+            ></textarea>
+            <div style="margin-top:0.75rem;display:flex;gap:0.7rem;flex-wrap:wrap;">
+              <button id="speakCustom" class="btn primary tts-btn">Speak Message</button>
+              <button id="copyCustom" class="btn ghost">Copy Text</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contacts -->
+      <div class="tts-layout" style="padding-top:2rem;">
+        <div class="tts-card">
+          <div class="tts-card-header">
+            <h2 style="margin-top:0;">Personal Emergency Contacts</h2>
+          </div>
+
+          <ul id="contactList" class="emergency-contacts-list">
+            <li>No contacts added yet.</li>
+          </ul>
+
+          <form id="contactForm" style="margin-top:0.9rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0.7rem;">
+            <input type="text" id="cName" placeholder="Name" required />
+            <input type="tel" id="cPhone" placeholder="Phone number" required />
+            <input type="text" id="cRelation" placeholder="Relationship" required />
+            <button type="submit" class="btn primary">Add Contact</button>
+          </form>
+
+          <p class="helper-text small" style="margin-top:0.7rem;">
+            These contacts are stored only in this browser session and are not uploaded anywhere.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="{{ url_for('home') }}"  class="logo">
+          <span class="logo-text">Comm<span class="accent">Aids</span></span>
+        </a> 
+        <p>Breaking communication barriers with accessible technology for everyone.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Tools</h4>
+        <a href="{{ url_for('tts') }}" >Text to Speech</a>
+        <a href="{{ url_for('stt') }}" >Speech to Text</a>
+        <a href="{{ url_for('index') }}">Gesture Recognition</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="{{ url_for('about') }}">Help Center</a>
+        <a href="{{ url_for('about') }}">About Us</a>
+        <a href="{{ url_for('about') }}">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Project</h4>
+        <p>A semester‑end project dedicated to accessible communication tools.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CommAids.</span>
+    </div>
+  </footer>
+
+  <!-- INLINE JS -->
+  <script>
+    const synthE = window.speechSynthesis;
+
+    const emergencyBtn = document.getElementById('speakEmergency');
+    const emergencyStatus = document.getElementById('emergencyStatus');
+    const quickMessagesContainer = document.getElementById('quickMessages');
+    const customEmergency = document.getElementById('customEmergency');
+    const speakCustom = document.getElementById('speakCustom');
+    const copyCustom = document.getElementById('copyCustom');
+    const contactForm = document.getElementById('contactForm');
+    const contactList = document.getElementById('contactList');
+
+    const quickMessages = [
+      'I need help urgently. Please come to my location.',
+      'I am having a medical emergency. Please call for help.',
+      'I am safe but need assistance.',
+      'Please come to my current location.',
+    ];
+
+    function speakText(text) {
+      if (!synthE || !text) return;
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.onstart = () => (emergencyStatus.textContent = 'Speaking...');
+      utter.onend = () => (emergencyStatus.textContent = 'Ready.');
+      synthE.cancel();
+      synthE.speak(utter);
+    }
+
+    emergencyBtn.addEventListener('click', () => {
+      const defaultMsg =
+        'This is an emergency. I need immediate help. Please call emergency services and come to my location.';
+      speakText(defaultMsg);
+    });
+
+    // Quick message buttons
+    quickMessages.forEach((msg) => {
+      const btn = document.createElement('button');
+      btn.className = 'btn primary';
+      btn.style.background = '#0f9ebe';
+      btn.textContent = msg;
+      btn.addEventListener('click', () => {
+        customEmergency.value = msg;
+        speakText(msg);
+      });
+      quickMessagesContainer.appendChild(btn);
+    });
+
+    speakCustom.addEventListener('click', () => {
+      const text = customEmergency.value.trim();
+      if (text) speakText(text);
+    });
+
+    copyCustom.addEventListener('click', () => {
+      const text = customEmergency.value.trim();
+      if (!text) return;
+      navigator.clipboard?.writeText(text);
+    });
+
+    // Contacts list
+    const contacts = [];
+
+    function renderContacts() {
+      contactList.innerHTML = '';
+      if (!contacts.length) {
+        const li = document.createElement('li');
+        li.textContent = 'No contacts added yet.';
+        contactList.appendChild(li);
+        return;
+      }
+      contacts.forEach((c) => {
+        const li = document.createElement('li');
+        li.textContent = `${c.name} – ${c.phone} (${c.relation})`;
+        contactList.appendChild(li);
+      });
+    }
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('cName').value.trim();
+      const phone = document.getElementById('cPhone').value.trim();
+      const relation = document.getElementById('cRelation').value.trim();
+      if (!name || !phone || !relation) return;
+      contacts.push({ name, phone, relation });
+      renderContacts();
+      contactForm.reset();
+    });
+
+    renderContacts();
+  </script>
+</body>
+</html>
